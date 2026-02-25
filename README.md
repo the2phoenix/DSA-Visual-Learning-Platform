@@ -4,7 +4,7 @@ An interactive visual learning platform designed to help users understand Data S
 
 ## 🚀 Live Demo
 
-[Update with Live Demo Link]
+[https://dsa-visual-learning-platform.vercel.app/]
 
 ## 📖 Overview
 
@@ -95,3 +95,4 @@ Contributions, issues, and feature requests are highly appreciated!
 ## 📄 License
 
 This project is open-source and available under the [MIT License](LICENSE).
+
