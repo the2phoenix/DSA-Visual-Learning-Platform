@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Interactive DSA Visual Learning Platform — Learn Data Structures and Algorithms through step-by-step animations and visualizations.">
+    <title>DSA Visual Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+</head>
+
+<body>
+    <div class="app">
+        <!-- ─── SIDEBAR ─── -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>DSA<span>Visual</span></h1>
+                <p>Learning Platform</p>
+            </div>
+
+            <nav>
+                <div class="nav-group">
+                    <h3>Data Structures</h3>
+                    <button class="nav-item" data-topic="stack">
+                        <span class="icon">📚</span> Stack
+                    </button>
+                    <button class="nav-item" data-topic="queue">
+                        <span class="icon">🔄</span> Queue
+                    </button>
+                    <button class="nav-item" data-topic="linkedlist">
+                        <span class="icon">🔗</span> Linked List
+                    </button>
+                    <button class="nav-item" data-topic="bst">
+                        <span class="icon">🌳</span> Binary Search Tree
+                    </button>
+                    <button class="nav-item" data-topic="graph">
+                        <span class="icon">🕸️</span> Graph
+                    </button>
+                </div>
+
+                <div class="nav-group">
+                    <h3>Sorting Algorithms</h3>
+                    <button class="nav-item" data-topic="bubble">
+                        <span class="icon">🫧</span> Bubble Sort
+                    </button>
+                    <button class="nav-item" data-topic="selection">
+                        <span class="icon">👆</span> Selection Sort
+                    </button>
+                    <button class="nav-item" data-topic="merge">
+                        <span class="icon">🔀</span> Merge Sort
+                    </button>
+                    <button class="nav-item" data-topic="quick">
+                        <span class="icon">⚡</span> Quick Sort
+                    </button>
+                </div>
+
+                <div class="nav-group">
+                    <h3>Searching Algorithms</h3>
+                    <button class="nav-item" data-topic="linear">
+                        <span class="icon">🔍</span> Linear Search
+                    </button>
+                    <button class="nav-item" data-topic="binary">
+                        <span class="icon">➗</span> Binary Search
+                    </button>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- ─── MAIN CONTENT ─── -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <h2 class="topic-title" id="topicTitle">
+                    <span class="dot"></span>Select a Topic
+                </h2>
+
+                <div class="controls">
+                    <input type="text" class="input-value" id="inputValue" placeholder="Value" autocomplete="off">
+
+                    <div class="op-buttons" id="opButtons"></div>
+
+                    <button class="btn btn-accent" id="generateBtn" title="Generate random data">
+                        🎲 Random
+                    </button>
+                    <button class="btn" id="resetBtn" title="Clear all data">
+                        ↺ Reset
+                    </button>
+
+                    <div class="speed-group">
+                        <label>Speed</label>
+                        <input type="range" class="speed-slider" id="speedSlider" min="50" max="1200" value="400">
+                    </div>
+
+                    <label class="step-toggle" title="Toggle step-by-step execution">
+                        <input type="checkbox" id="stepMode">
+                        <span class="toggle-track"></span>
+                        Step
+                    </label>
+
+                    <button class="btn btn-primary" id="nextStepBtn" disabled title="Advance to next step">
+                        ▶ Next
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Canvas -->
+                <div class="canvas-container">
+                    <canvas id="vizCanvas"></canvas>
+
+                    <!-- Welcome Overlay -->
+                    <div class="welcome-overlay" id="welcomeOverlay">
+                        <div class="welcome-content">
+                            <h2>Welcome to DSA Visual</h2>
+                            <p>Select a data structure or algorithm from the sidebar to begin exploring interactive
+                                visualizations with step-by-step animations.</p>
+                            <div class="arrow-hint">
+                                <span>←</span> Choose a topic to get started
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description Bar -->
+                <div class="description-bar" id="descriptionBar">
+                    Select a topic from the sidebar to begin
+                </div>
+
+                <!-- Bottom Panels -->
+                <div class="bottom-panels">
+                    <!-- Pseudocode Panel -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>📝 Pseudocode</h3>
+                            <span class="status-badge ready" id="statusBadge">
+                                <span class="pulse"></span>Ready
+                            </span>
+                            <span class="badge" id="stepCount">-</span>
+                        </div>
+                        <div class="panel-body">
+                            <ul class="pseudocode-lines" id="pseudocodeList">
+                                <li><span class="line-num">•</span><span>Select a topic to view pseudocode</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Complexity Panel -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>⏱️ Complexity</h3>
+                        </div>
+                        <div class="panel-body">
+                            <table class="complexity-table">
+                                <thead>
+                                    <tr>
+                                        <th>Operation</th>
+                                        <th>Time</th>
+                                        <th>Space</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="complexityBody">
+                                    <tr>
+                                        <td class="op-name" colspan="3" style="text-align:center; padding:12px;">
+                                            Select a topic to view complexity
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
